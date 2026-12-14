@@ -119,6 +119,9 @@ Reports in **mmol/l** (common in Europe) are converted too: cholesterol × 38.67
 CardioSense-AI/
 ├── app.py                  # Flask app: routes, login, database
 ├── requirements.txt        # Pinned Python packages
+├── setup_windows.ps1       # One-command setup for Windows
+├── run_windows.bat         # Start the app on Windows
+├── run_linux.sh            # Start the app on Linux
 ├── models/
 │   └── cardio_rf.joblib    # Trained Random Forest model
 ├── notebooks/
@@ -163,28 +166,39 @@ pip install -r requirements.txt
 # 4. Create the secret key file
 python -c "import secrets; print('SECRET_KEY=' + secrets.token_hex(32))" > .env
 
-# 5. Run the app
+# 5. Run the app (later you can just use ./run_linux.sh)
 python app.py
 ```
 
 ### 🪟 Windows
 
-1. Install **Python 3.14** from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
-2. Install **Git** from [git-scm.com](https://git-scm.com/).
-3. Install **Tesseract OCR** using the Windows installer from [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki), keeping the default folder `C:\Program Files\Tesseract-OCR`. The app finds it there automatically.
-4. Open **Command Prompt** and run:
+**One-time installs** (in **PowerShell** or the VS Code terminal):
 
-```bat
+```powershell
+winget install -e --id Python.Python.3.14
+winget install -e --id Git.Git
+winget install -e --id UB-Mannheim.TesseractOCR
+```
+
+Close and reopen VS Code afterwards so the new programs are found.
+(Without winget: [python.org](https://www.python.org/downloads/) with "Add Python to PATH" ticked, [git-scm.com](https://git-scm.com/), and the [UB Mannheim Tesseract installer](https://github.com/UB-Mannheim/tesseract/wiki).)
+
+**Get the project and set it up automatically:**
+
+```powershell
+cd $HOME\Documents
 git clone https://github.com/pankajukirde8811/CardioSense-AI.git
 cd CardioSense-AI
+code .
+powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
+```
 
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
+`setup_windows.ps1` checks Python and Tesseract, creates the `venv`, installs all libraries from `requirements.txt`, creates the `.env` secret key and runs a self-test.
 
-python -c "import secrets; print('SECRET_KEY=' + secrets.token_hex(32))" > .env
+**Start the app** (every time):
 
-python app.py
+```powershell
+.\run_windows.bat
 ```
 
 ### Open the app
